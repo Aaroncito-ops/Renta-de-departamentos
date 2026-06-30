@@ -1,0 +1,437 @@
+@using System.Globalization
+@using System.Collections.Generic
+@using System.Linq
+@using System.Text.Json
+@using RentaDepartamentosWeb.Models
+@model Departamento
+
+@{
+    ViewData["Title"] = "Detalle de Propiedad";
+
+    var culturaMexico = CultureInfo.CreateSpecificCulture("es-MX");
+    var estados = ViewBag.Estados as IEnumerable<string> ?? new List<string> { "Disponible", "Rentado", "Mantenimiento" };
+    var numeroImagen = Model.Id >= 1 && Model.Id <= 5 ? Model.Id : ((Math.Abs(Model.Id - 1) % 5) + 1);
+    var imagenClase = $"hl-property-img-{numeroImagen}";
+    var imagenesDepartamento = ObtenerImagenesDepartamento(numeroImagen);
+}
+
+@functions {
+    private List<string> ObtenerImagenesDepartamento(int numeroPropiedad)
+    {
+        return numeroPropiedad switch
+        {
+            1 => new List<string>
+            {
+                "~/img/propiedad 1/principal y fondo 1.jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.41 PM (1).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.41 PM (2).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.41 PM (3).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.41 PM.jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.42 PM (1).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.42 PM (2).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.42 PM.jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.43 PM (1).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.43 PM (2).jpeg",
+                "~/img/propiedad 1/WhatsApp Image 2026-06-29 at 8.58.43 PM.jpeg"
+            },
+            2 => new List<string>
+            {
+                "~/img/propiedad 2/principal y fondo 2.jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.43 PM (4).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.44 PM (1).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.44 PM (2).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.44 PM (3).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.44 PM.jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.45 PM (1).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.45 PM (2).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.45 PM (3).jpeg",
+                "~/img/propiedad 2/WhatsApp Image 2026-06-29 at 8.58.45 PM.jpeg"
+            },
+            3 => new List<string>
+            {
+                "~/img/propiedad 3/principal y fondo 3.jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.45 PM (5).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (1).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (2).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (3).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (4).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (5).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (6).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM (7).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.46 PM.jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.47 PM (1).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.47 PM (2).jpeg",
+                "~/img/propiedad 3/WhatsApp Image 2026-06-29 at 8.58.47 PM.jpeg"
+            },
+            4 => new List<string>
+            {
+                "~/img/propiedad 4/principal y fondo 4.jpeg",
+                "~/img/propiedad 4/WhatsApp Image 2026-06-29 at 8.58.47 PM (4).jpeg",
+                "~/img/propiedad 4/WhatsApp Image 2026-06-29 at 8.58.47 PM (5).jpeg",
+                "~/img/propiedad 4/WhatsApp Image 2026-06-29 at 8.58.47 PM (6).jpeg"
+            },
+            5 => new List<string>
+            {
+                "~/img/propiedad 5/principal y fondo 5.jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.47 PM (8).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.48 PM (1).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.48 PM (2).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.48 PM.jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.49 PM (1).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.49 PM (2).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.49 PM (3).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.49 PM (4).jpeg",
+                "~/img/propiedad 5/WhatsApp Image 2026-06-29 at 8.58.49 PM.jpeg"
+            },
+            _ => new List<string>
+            {
+                "~/img/propiedad 1/principal y fondo 1.jpeg"
+            }
+        };
+    }
+
+    private string ObtenerClaseEstado(string estado)
+    {
+        if (string.IsNullOrWhiteSpace(estado))
+        {
+            return "mantenimiento";
+        }
+
+        estado = estado.ToLower();
+
+        if (estado == "disponible")
+        {
+            return "disponible";
+        }
+
+        if (estado == "rentado")
+        {
+            return "rentado";
+        }
+
+        return "mantenimiento";
+    }
+
+    private string ObtenerIconoEstado(string estado)
+    {
+        if (string.IsNullOrWhiteSpace(estado))
+        {
+            return "construction";
+        }
+
+        estado = estado.ToLower();
+
+        if (estado == "disponible")
+        {
+            return "verified";
+        }
+
+        if (estado == "rentado")
+        {
+            return "vpn_key";
+        }
+
+        return "construction";
+    }
+}
+
+<section class="hl-section">
+    <div class="hl-container">
+
+        <div class="hl-detail-topbar">
+            <a class="hl-back-link" asp-controller="Departamento" asp-action="Index">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver a propiedades
+            </a>
+
+            <div class="hl-detail-actions-top">
+                <a class="hl-button-outline" asp-controller="Departamento" asp-action="Edit" asp-route-id="@Model.Id">
+                    <span class="material-symbols-outlined">edit</span>
+                    Editar
+                </a>
+
+                <a class="hl-button-outline danger" asp-controller="Departamento" asp-action="Delete" asp-route-id="@Model.Id">
+                    <span class="material-symbols-outlined">delete</span>
+                    Eliminar
+                </a>
+            </div>
+        </div>
+
+        <div class="hl-detail-hero">
+
+            <div class="hl-detail-image hl-detail-gallery-image @imagenClase" id="detailGalleryImage" style="--hl-gallery-img: url('@Url.Content(imagenesDepartamento.First())');">
+                <span class="hl-status @ObtenerClaseEstado(Model.Estado)">
+                    <span class="material-symbols-outlined">@ObtenerIconoEstado(Model.Estado)</span>
+                    @Model.Estado
+                </span>
+
+                @if (imagenesDepartamento.Count > 1)
+                {
+                    <button type="button" class="hl-gallery-arrow hl-gallery-arrow-left" id="hlGalleryPrev" aria-label="Imagen anterior">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+
+                    <button type="button" class="hl-gallery-arrow hl-gallery-arrow-right" id="hlGalleryNext" aria-label="Imagen siguiente">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+
+                    <div class="hl-gallery-counter">
+                        <span id="hlGalleryCurrent">1</span>
+                        <span>/</span>
+                        <span>@imagenesDepartamento.Count</span>
+                    </div>
+                }
+            </div>
+
+            <div class="hl-detail-info">
+
+                <span class="hl-eyebrow">Detalle de propiedad</span>
+
+                <h1>@Model.Direccion</h1>
+
+                <p class="hl-detail-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    @Model.Colonia, @Model.Ciudad
+                </p>
+
+                <strong class="hl-detail-price">
+                    @Model.PrecioRenta.ToString("C", culturaMexico)
+                    <small>/ renta mensual</small>
+                </strong>
+
+                <div class="hl-detail-features">
+                    <div>
+                        <span class="material-symbols-outlined">bed</span>
+                        <strong>@Model.Habitaciones</strong>
+                        <small>Habitaciones</small>
+                    </div>
+
+                    <div>
+                        <span class="material-symbols-outlined">bathtub</span>
+                        <strong>@Model.Banios</strong>
+                        <small>Baños</small>
+                    </div>
+
+                    <div>
+                        <span class="material-symbols-outlined">payments</span>
+                        <strong>Mensual</strong>
+                        <small>Tipo de renta</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hl-detail-grid">
+
+            <section class="hl-detail-card">
+                <div class="hl-detail-card-title">
+                    <span class="material-symbols-outlined">info</span>
+                    <h2>Información general</h2>
+                </div>
+
+                <div class="hl-detail-data-grid">
+                    <div>
+                        <small>ID</small>
+                        <strong>@Model.Id</strong>
+                    </div>
+
+                    <div>
+                        <small>Dirección</small>
+                        <strong>@Model.Direccion</strong>
+                    </div>
+
+                    <div>
+                        <small>Colonia</small>
+                        <strong>@Model.Colonia</strong>
+                    </div>
+
+                    <div>
+                        <small>Ciudad</small>
+                        <strong>@Model.Ciudad</strong>
+                    </div>
+
+                    <div>
+                        <small>Habitaciones</small>
+                        <strong>@Model.Habitaciones</strong>
+                    </div>
+
+                    <div>
+                        <small>Baños</small>
+                        <strong>@Model.Banios</strong>
+                    </div>
+
+                    <div>
+                        <small>Precio de renta</small>
+                        <strong>@Model.PrecioRenta.ToString("C", culturaMexico)</strong>
+                    </div>
+
+                    <div>
+                        <small>Estado</small>
+                        <strong>@Model.Estado</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hl-detail-card">
+                <div class="hl-detail-card-title">
+                    <span class="material-symbols-outlined">person</span>
+                    <h2>Información de renta</h2>
+                </div>
+
+                <div class="hl-rent-info-box">
+                    <div>
+                        <small>Arrendatario</small>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Arrendatario))
+                        {
+                            <strong>@Model.Arrendatario</strong>
+                        }
+                        else
+                        {
+                            <strong>Sin arrendatario</strong>
+                        }
+                    </div>
+
+                    <div>
+                        <small>Fecha de inicio</small>
+
+                        @if (Model.FechaInicioRenta.HasValue)
+                        {
+                            <strong>@Model.FechaInicioRenta.Value.ToString("dd/MM/yyyy")</strong>
+                        }
+                        else
+                        {
+                            <strong>Sin fecha registrada</strong>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <section class="hl-detail-card hl-state-card">
+                <div class="hl-detail-card-title">
+                    <span class="material-symbols-outlined">published_with_changes</span>
+                    <h2>Cambiar estado</h2>
+                </div>
+
+                <p>
+                    Actualiza el estado del departamento. Si seleccionas Rentado,
+                    escribe el nombre del arrendatario.
+                </p>
+
+                <form asp-controller="Departamento" asp-action="CambiarEstado" method="post" class="hl-state-form">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" name="estado" id="estadoSelect">
+                            @foreach (var estado in estados)
+                            {
+                                if (estado == Model.Estado)
+                                {
+                                    <option value="@estado" selected>@estado</option>
+                                }
+                                else
+                                {
+                                    <option value="@estado">@estado</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3" id="arrendatarioGroup">
+                        <label class="form-label">Arrendatario</label>
+                        <input class="form-control" type="text" name="arrendatario" value="@Model.Arrendatario" placeholder="Nombre del arrendatario" />
+                    </div>
+
+                    <div class="mb-4" id="fechaGroup">
+                        <label class="form-label">Fecha de inicio de renta</label>
+
+                        @if (Model.FechaInicioRenta.HasValue)
+                        {
+                            <input class="form-control" type="date" name="fechaInicioRenta" value="@Model.FechaInicioRenta.Value.ToString("yyyy-MM-dd")" />
+                        }
+                        else
+                        {
+                            <input class="form-control" type="date" name="fechaInicioRenta" />
+                        }
+                    </div>
+
+                    <button type="submit" class="hl-button">
+                        <span class="material-symbols-outlined">save</span>
+                        Guardar estado
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function controlarCamposRenta() {
+            const estadoSelect = document.getElementById("estadoSelect");
+            const arrendatarioGroup = document.getElementById("arrendatarioGroup");
+            const fechaGroup = document.getElementById("fechaGroup");
+
+            if (!estadoSelect || !arrendatarioGroup || !fechaGroup) {
+                return;
+            }
+
+            if (estadoSelect.value === "Rentado") {
+                arrendatarioGroup.style.display = "block";
+                fechaGroup.style.display = "block";
+            } else {
+                arrendatarioGroup.style.display = "none";
+                fechaGroup.style.display = "none";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", controlarCamposRenta);
+
+        const estadoSelect = document.getElementById("estadoSelect");
+
+        if (estadoSelect) {
+            estadoSelect.addEventListener("change", controlarCamposRenta);
+        }
+
+        (function () {
+            const imagenesDepartamento = @Html.Raw(JsonSerializer.Serialize(imagenesDepartamento.Select(imagen => Url.Content(imagen)).ToList()));
+            const imagenElemento = document.getElementById("detailGalleryImage");
+            const botonAnterior = document.getElementById("hlGalleryPrev");
+            const botonSiguiente = document.getElementById("hlGalleryNext");
+            const contadorActual = document.getElementById("hlGalleryCurrent");
+
+            if (!imagenElemento || !imagenesDepartamento || imagenesDepartamento.length === 0) {
+                return;
+            }
+
+            let indiceActual = 0;
+
+            function actualizarImagenDetalle() {
+                imagenElemento.style.setProperty("--hl-gallery-img", `url("${imagenesDepartamento[indiceActual]}")`);
+
+                if (contadorActual) {
+                    contadorActual.textContent = indiceActual + 1;
+                }
+            }
+
+            if (botonAnterior) {
+                botonAnterior.addEventListener("click", function () {
+                    indiceActual = (indiceActual - 1 + imagenesDepartamento.length) % imagenesDepartamento.length;
+                    actualizarImagenDetalle();
+                });
+            }
+
+            if (botonSiguiente) {
+                botonSiguiente.addEventListener("click", function () {
+                    indiceActual = (indiceActual + 1) % imagenesDepartamento.length;
+                    actualizarImagenDetalle();
+                });
+            }
+        })();
+    </script>
+}

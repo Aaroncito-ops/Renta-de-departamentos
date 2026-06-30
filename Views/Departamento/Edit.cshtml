@@ -1,0 +1,227 @@
+@using RentaDepartamentosWeb.Models
+@model Departamento
+
+@{
+    ViewData["Title"] = "Editar Propiedad";
+
+    var estados = ViewBag.Estados as IEnumerable<string> ?? new List<string> { "Disponible", "Rentado", "Mantenimiento" };
+    var numeroImagen = Model.Id >= 1 && Model.Id <= 5 ? Model.Id : ((Math.Abs(Model.Id - 1) % 5) + 1);
+    var imagenClase = $"hl-property-img-{numeroImagen}";
+}
+
+<section class="hl-section">
+    <div class="hl-container">
+
+        <div class="hl-form-topbar">
+            <a class="hl-back-link" asp-controller="Departamento" asp-action="Index">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver a propiedades
+            </a>
+        </div>
+
+        <div class="hl-form-layout">
+
+            <div class="hl-form-intro">
+                <span class="hl-eyebrow">Actualizar registro</span>
+
+                <h1>Editar propiedad</h1>
+
+                <p>
+                    Modifica la información del departamento seleccionado. Los cambios se guardarán
+                    directamente en la base de datos SQL Server.
+                </p>
+
+                <div class="hl-form-preview">
+                    <div class="hl-form-preview-image @imagenClase"></div>
+
+                    <div class="hl-form-preview-content">
+                        <span class="hl-card-label">ID @Model.Id</span>
+                        <h2>@Model.Direccion</h2>
+                        <p>
+                            @Model.Colonia, @Model.Ciudad
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hl-form-card">
+
+                <div class="hl-form-card-header">
+                    <div>
+                        <h2>Datos de la propiedad</h2>
+                        <p>Actualiza los campos necesarios y guarda los cambios.</p>
+                    </div>
+
+                    <span class="material-symbols-outlined">edit_square</span>
+                </div>
+
+                <form asp-controller="Departamento" asp-action="Edit" method="post" class="hl-premium-form">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="hl-form-grid">
+
+                        <div class="hl-form-group full">
+                            <label asp-for="Direccion" class="form-label">Dirección</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">home_pin</span>
+                                <input asp-for="Direccion" class="form-control" placeholder="Ejemplo: Calle 45 #120" />
+                            </div>
+
+                            <span asp-validation-for="Direccion" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="Colonia" class="form-label">Colonia</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">map</span>
+                                <input asp-for="Colonia" class="form-control" placeholder="Ejemplo: Centro" />
+                            </div>
+
+                            <span asp-validation-for="Colonia" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="Ciudad" class="form-label">Ciudad</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">location_city</span>
+                                <input asp-for="Ciudad" class="form-control" placeholder="Ejemplo: Mérida" />
+                            </div>
+
+                            <span asp-validation-for="Ciudad" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="Habitaciones" class="form-label">Habitaciones</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">bed</span>
+                                <input asp-for="Habitaciones" class="form-control" type="number" min="1" placeholder="Ejemplo: 2" />
+                            </div>
+
+                            <span asp-validation-for="Habitaciones" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="Banios" class="form-label">Baños</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">bathtub</span>
+                                <input asp-for="Banios" class="form-control" type="number" min="1" placeholder="Ejemplo: 1" />
+                            </div>
+
+                            <span asp-validation-for="Banios" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="PrecioRenta" class="form-label">Precio de renta</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">payments</span>
+                                <input asp-for="PrecioRenta" class="form-control" type="number" step="0.01" min="1" placeholder="Ejemplo: 6500" />
+                            </div>
+
+                            <span asp-validation-for="PrecioRenta" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group">
+                            <label asp-for="Estado" class="form-label">Estado</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">published_with_changes</span>
+
+                                <select asp-for="Estado" class="form-select" id="estadoSelect">
+                                    <option value="">Selecciona un estado</option>
+
+                                    @foreach (var estado in estados)
+                                    {
+                                        <option value="@estado">@estado</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <span asp-validation-for="Estado" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group" id="arrendatarioGroup">
+                            <label asp-for="Arrendatario" class="form-label">Arrendatario</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">person</span>
+                                <input asp-for="Arrendatario" class="form-control" placeholder="Nombre del arrendatario" />
+                            </div>
+
+                            <span asp-validation-for="Arrendatario" class="text-danger"></span>
+                        </div>
+
+                        <div class="hl-form-group" id="fechaGroup">
+                            <label asp-for="FechaInicioRenta" class="form-label">Fecha de inicio de renta</label>
+
+                            <div class="hl-input-icon">
+                                <span class="material-symbols-outlined">calendar_month</span>
+                                <input asp-for="FechaInicioRenta" class="form-control" type="date" />
+                            </div>
+
+                            <span asp-validation-for="FechaInicioRenta" class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="hl-form-actions">
+                        <a class="hl-button-outline" asp-controller="Departamento" asp-action="Index">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="hl-button">
+                            <span class="material-symbols-outlined">save</span>
+                            Guardar cambios
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function controlarCamposRenta() {
+            const estadoSelect = document.getElementById("estadoSelect");
+            const arrendatarioGroup = document.getElementById("arrendatarioGroup");
+            const fechaGroup = document.getElementById("fechaGroup");
+
+            if (!estadoSelect || !arrendatarioGroup || !fechaGroup) {
+                return;
+            }
+
+            if (estadoSelect.value === "Rentado") {
+                arrendatarioGroup.style.display = "block";
+                fechaGroup.style.display = "block";
+            } else {
+                arrendatarioGroup.style.display = "none";
+                fechaGroup.style.display = "none";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", controlarCamposRenta);
+
+        const estadoSelect = document.getElementById("estadoSelect");
+
+        if (estadoSelect) {
+            estadoSelect.addEventListener("change", controlarCamposRenta);
+        }
+    </script>
+}

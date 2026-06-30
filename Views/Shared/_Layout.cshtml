@@ -1,0 +1,122 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    string Active(string controllerName, string actionName = "")
+    {
+        if (controller == controllerName && (string.IsNullOrEmpty(actionName) || action == actionName))
+        {
+            return "hl-active";
+        }
+
+        return "";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Home & Land</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="hl-body">
+
+    <header class="hl-navbar">
+        <a class="hl-brand" asp-controller="Home" asp-action="Index">
+            Home & Land
+        </a>
+
+        <nav class="hl-nav-links">
+            <a class="@Active("Departamento", "Index")" asp-controller="Departamento" asp-action="Index">Propiedades</a>
+            <a class="@Active("Departamento", "Disponibles")" asp-controller="Departamento" asp-action="Disponibles">Disponibles</a>
+            <a class="@Active("Departamento", "Buscar")" asp-controller="Departamento" asp-action="Buscar">Búsqueda</a>
+            <a class="@Active("Home", "Index")" asp-controller="Home" asp-action="Index">Inicio</a>
+        </nav>
+
+        <a class="hl-sign-button" asp-controller="Departamento" asp-action="Create">
+            Registrar
+        </a>
+
+        <button class="hl-menu-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </header>
+
+    <div class="offcanvas offcanvas-end hl-mobile-menu" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title hl-mobile-title" id="mobileMenuLabel">Home & Land</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <nav class="hl-mobile-links">
+                <a asp-controller="Home" asp-action="Index">
+                    <span class="material-symbols-outlined">home</span>
+                    Inicio
+                </a>
+
+                <a asp-controller="Departamento" asp-action="Index">
+                    <span class="material-symbols-outlined">apartment</span>
+                    Propiedades
+                </a>
+
+                <a asp-controller="Departamento" asp-action="Disponibles">
+                    <span class="material-symbols-outlined">verified</span>
+                    Disponibles
+                </a>
+
+                <a asp-controller="Departamento" asp-action="Buscar">
+                    <span class="material-symbols-outlined">search</span>
+                    Búsqueda
+                </a>
+
+                <a asp-controller="Departamento" asp-action="Create">
+                    <span class="material-symbols-outlined">add_home</span>
+                    Registrar
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="hl-main">
+        @RenderBody()
+    </main>
+
+    <footer class="hl-footer">
+        <div class="hl-footer-content">
+            <div>
+                <a class="hl-footer-brand" asp-controller="Home" asp-action="Index">Home & Land</a>
+                <p>Sistema web para administrar departamentos en renta mediante ASP.NET Core MVC y SQL Server.</p>
+                <small>© @DateTime.Now.Year Home & Land. Proyecto académico.</small>
+            </div>
+
+            <div class="hl-footer-links">
+                <a asp-controller="Departamento" asp-action="Index">Propiedades</a>
+                <a asp-controller="Departamento" asp-action="Disponibles">Disponibles</a>
+                <a asp-controller="Departamento" asp-action="Buscar">Búsqueda</a>
+                <a asp-controller="Departamento" asp-action="Create">Registrar</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

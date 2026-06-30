@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hl-home-hero">
+
+    <div class="hl-home-hero-bg"></div>
+    <div class="hl-home-hero-overlay"></div>
+
+    <div class="hl-container hl-home-hero-content">
+
+        <div class="hl-home-copy">
+            <span class="hl-eyebrow">Sistema Web de Renta</span>
+
+            <h1>Encuentra y administra departamentos en renta</h1>
+
+            <p>
+                Plataforma web para registrar, consultar, buscar y administrar departamentos,
+                conectada a SQL Server mediante ASP.NET Core MVC.
+            </p>
+
+            <div class="hl-home-actions">
+                <a class="hl-button" asp-controller="Departamento" asp-action="Disponibles">
+                    <span class="material-symbols-outlined">home_work</span>
+                    Ver disponibles
+                </a>
+
+                <a class="hl-button-outline" asp-controller="Departamento" asp-action="Index">
+                    <span class="material-symbols-outlined">apartment</span>
+                    Administrar
+                </a>
+            </div>
+        </div>
+
+        <form class="hl-search-panel" asp-controller="Departamento" asp-action="Buscar" method="get">
+            <div class="hl-search-field">
+                <span class="material-symbols-outlined">location_on</span>
+                <input type="text" name="ciudad" placeholder="Ciudad" />
+            </div>
+
+            <div class="hl-search-field">
+                <span class="material-symbols-outlined">map</span>
+                <input type="text" name="colonia" placeholder="Colonia" />
+            </div>
+
+            <div class="hl-search-field">
+                <span class="material-symbols-outlined">sell</span>
+                <select name="estado">
+                    <option value="">Estado</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Rentado">Rentado</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+            </div>
+
+            <div class="hl-search-field">
+                <span class="material-symbols-outlined">payments</span>
+                <input type="number" step="0.01" name="precioMaximo" placeholder="Precio máximo" />
+            </div>
+
+            <button type="submit" class="hl-search-button">
+                <span class="material-symbols-outlined">search</span>
+                Buscar
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+<section class="hl-section">
+    <div class="hl-container">
+
+        <div class="hl-home-section-title">
+            <div>
+                <span class="hl-eyebrow">Accesos principales</span>
+                <h2>Gestiona tus departamentos</h2>
+                <p>
+                    Entra rápidamente a los módulos principales del sistema.
+                </p>
+            </div>
+
+            <a asp-controller="Departamento" asp-action="Index">
+                Ver todas las propiedades
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+        </div>
+
+        <div class="hl-feature-grid">
+
+            <a class="hl-feature-card large" asp-controller="Departamento" asp-action="Index">
+                <div class="hl-feature-image hl-feature-img-1"></div>
+                <div class="hl-feature-gradient"></div>
+
+                <div class="hl-feature-content">
+                    <span class="hl-card-label">Administración</span>
+                    <h3>Lista de departamentos</h3>
+                    <p>Consulta todos los registros, revisa detalles, edita o elimina departamentos.</p>
+
+                    <div class="hl-feature-meta">
+                        <span><span class="material-symbols-outlined">table_rows</span> CRUD completo</span>
+                        <span><span class="material-symbols-outlined">database</span> SQL Server</span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="hl-feature-column">
+
+                <a class="hl-feature-card small" asp-controller="Departamento" asp-action="Create">
+                    <div class="hl-feature-image hl-feature-img-2"></div>
+                    <div class="hl-feature-gradient"></div>
+
+                    <div class="hl-feature-content">
+                        <span class="hl-card-label">Registro</span>
+                        <h3>Nuevo departamento</h3>
+                        <p>Agrega una propiedad nueva al sistema.</p>
+                    </div>
+                </a>
+
+                <a class="hl-feature-card small" asp-controller="Departamento" asp-action="Disponibles">
+                    <div class="hl-feature-image hl-feature-img-3"></div>
+                    <div class="hl-feature-gradient"></div>
+
+                    <div class="hl-feature-content">
+                        <span class="hl-card-label">Disponibles</span>
+                        <h3>Departamentos libres</h3>
+                        <p>Visualiza solo propiedades con estado disponible.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="hl-section hl-home-info-section">
+    <div class="hl-container">
+
+        <div class="hl-info-grid">
+
+            <div class="hl-info-card">
+                <span class="material-symbols-outlined">code</span>
+                <h3>ASP.NET Core MVC</h3>
+                <p>
+                    El sistema usa controladores, vistas y modelos para separar la lógica
+                    de presentación y funcionamiento.
+                </p>
+            </div>
+
+            <div class="hl-info-card">
+                <span class="material-symbols-outlined">storage</span>
+                <h3>SQL Server</h3>
+                <p>
+                    Los departamentos se guardan y consultan desde una base de datos real
+                    mediante consultas SQL desde C#.
+                </p>
+            </div>
+
+            <div class="hl-info-card">
+                <span class="material-symbols-outlined">account_tree</span>
+                <h3>POO y SOLID</h3>
+                <p>
+                    El proyecto aplica modelos, servicios, repositorios, interfaces y separación
+                    de responsabilidades.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>

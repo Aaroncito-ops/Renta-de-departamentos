@@ -1,0 +1,183 @@
+@using System.Globalization
+@using RentaDepartamentosWeb.Models
+@model Departamento
+
+@{
+    ViewData["Title"] = "Eliminar Propiedad";
+
+    var culturaMexico = CultureInfo.CreateSpecificCulture("es-MX");
+    var numeroImagen = Model.Id >= 1 && Model.Id <= 5 ? Model.Id : ((Math.Abs(Model.Id - 1) % 5) + 1);
+    var imagenClase = $"hl-property-img-{numeroImagen}";
+}
+
+@functions {
+    private string ObtenerClaseEstado(string estado)
+    {
+        if (string.IsNullOrWhiteSpace(estado))
+        {
+            return "mantenimiento";
+        }
+
+        estado = estado.ToLower();
+
+        if (estado == "disponible")
+        {
+            return "disponible";
+        }
+
+        if (estado == "rentado")
+        {
+            return "rentado";
+        }
+
+        return "mantenimiento";
+    }
+
+    private string ObtenerIconoEstado(string estado)
+    {
+        if (string.IsNullOrWhiteSpace(estado))
+        {
+            return "construction";
+        }
+
+        estado = estado.ToLower();
+
+        if (estado == "disponible")
+        {
+            return "verified";
+        }
+
+        if (estado == "rentado")
+        {
+            return "vpn_key";
+        }
+
+        return "construction";
+    }
+}
+
+<section class="hl-section">
+    <div class="hl-container">
+
+        <div class="hl-detail-topbar">
+            <a class="hl-back-link" asp-controller="Departamento" asp-action="Index">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver a propiedades
+            </a>
+        </div>
+
+        <div class="hl-delete-layout">
+
+            <div class="hl-delete-preview">
+
+                <div class="hl-delete-image @imagenClase">
+                    <span class="hl-status @ObtenerClaseEstado(Model.Estado)">
+                        <span class="material-symbols-outlined">@ObtenerIconoEstado(Model.Estado)</span>
+                        @Model.Estado
+                    </span>
+                </div>
+
+                <div class="hl-delete-property-info">
+                    <span class="hl-eyebrow">Propiedad seleccionada</span>
+
+                    <h1>@Model.Direccion</h1>
+
+                    <p>
+                        <span class="material-symbols-outlined">location_on</span>
+                        @Model.Colonia, @Model.Ciudad
+                    </p>
+
+                    <strong>
+                        @Model.PrecioRenta.ToString("C", culturaMexico)
+                        <small>/ renta mensual</small>
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="hl-delete-card">
+
+                <div class="hl-delete-warning-icon">
+                    <span class="material-symbols-outlined">warning</span>
+                </div>
+
+                <span class="hl-eyebrow">Confirmación requerida</span>
+
+                <h2>¿Eliminar esta propiedad?</h2>
+
+                <p>
+                    Esta acción eliminará el registro del departamento de la base de datos.
+                    Antes de continuar, revisa que sea la propiedad correcta.
+                </p>
+
+                <div class="hl-delete-data">
+
+                    <div>
+                        <small>ID</small>
+                        <strong>@Model.Id</strong>
+                    </div>
+
+                    <div>
+                        <small>Dirección</small>
+                        <strong>@Model.Direccion</strong>
+                    </div>
+
+                    <div>
+                        <small>Colonia</small>
+                        <strong>@Model.Colonia</strong>
+                    </div>
+
+                    <div>
+                        <small>Ciudad</small>
+                        <strong>@Model.Ciudad</strong>
+                    </div>
+
+                    <div>
+                        <small>Habitaciones</small>
+                        <strong>@Model.Habitaciones</strong>
+                    </div>
+
+                    <div>
+                        <small>Baños</small>
+                        <strong>@Model.Banios</strong>
+                    </div>
+
+                    <div>
+                        <small>Estado</small>
+                        <strong>@Model.Estado</strong>
+                    </div>
+
+                    <div>
+                        <small>Arrendatario</small>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Arrendatario))
+                        {
+                            <strong>@Model.Arrendatario</strong>
+                        }
+                        else
+                        {
+                            <strong>Sin arrendatario</strong>
+                        }
+                    </div>
+
+                </div>
+
+                <form asp-controller="Departamento" asp-action="Delete" method="post" class="hl-delete-actions">
+                    <input type="hidden" asp-for="Id" />
+
+                    <a class="hl-button-outline" asp-controller="Departamento" asp-action="Index">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="hl-delete-button">
+                        <span class="material-symbols-outlined">delete</span>
+                        Sí, eliminar propiedad
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

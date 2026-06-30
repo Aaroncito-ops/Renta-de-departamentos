@@ -1,0 +1,167 @@
+@using System.Globalization
+@using RentaDepartamentosWeb.Models
+@model IEnumerable<Departamento>
+
+@{
+    ViewData["Title"] = "Propiedades Disponibles";
+
+    var departamentos = Model?.ToList() ?? new List<Departamento>();
+    var culturaMexico = CultureInfo.CreateSpecificCulture("es-MX");
+}
+
+<section class="hl-available-page">
+
+    <div class="hl-available-hero">
+        <div class="hl-available-hero-bg"></div>
+        <div class="hl-available-hero-overlay"></div>
+
+        <div class="hl-container hl-available-hero-content">
+            <span class="hl-eyebrow">Propiedades disponibles</span>
+
+            <h1>Departamentos listos para rentar</h1>
+
+            <p>
+                Consulta únicamente los departamentos que actualmente se encuentran
+                marcados como disponibles dentro del sistema.
+            </p>
+
+            <div class="hl-available-hero-actions">
+                <a class="hl-button" asp-controller="Departamento" asp-action="Buscar">
+                    <span class="material-symbols-outlined">search</span>
+                    Buscar propiedad
+                </a>
+
+                <a class="hl-button-outline" asp-controller="Departamento" asp-action="Index">
+                    <span class="material-symbols-outlined">apartment</span>
+                    Ver todas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hl-section">
+        <div class="hl-container">
+
+            <div class="hl-results-header">
+                <div>
+                    <span class="hl-eyebrow">Disponibilidad actual</span>
+                    <h2>Propiedades disponibles</h2>
+                    <p>Se encontraron @departamentos.Count departamento(s) disponibles.</p>
+                </div>
+
+                <a class="hl-button" asp-controller="Departamento" asp-action="Create">
+                    <span class="material-symbols-outlined">add_home</span>
+                    Registrar propiedad
+                </a>
+            </div>
+
+            @if (!departamentos.Any())
+            {
+                <div class="hl-empty-state">
+                    <span class="material-symbols-outlined">home_work</span>
+                    <h2>No hay departamentos disponibles</h2>
+                    <p>
+                        Por el momento no existen propiedades con estado Disponible.
+                        Puedes registrar una nueva propiedad o cambiar el estado de una existente.
+                    </p>
+
+                    <div class="hl-empty-actions">
+                        <a class="hl-button" asp-controller="Departamento" asp-action="Create">
+                            Registrar propiedad
+                        </a>
+
+                        <a class="hl-button-outline" asp-controller="Departamento" asp-action="Index">
+                            Administrar propiedades
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="hl-property-grid">
+
+                    @foreach (var departamento in departamentos)
+                    {
+                        var numeroImagen = departamento.Id >= 1 && departamento.Id <= 5 ? departamento.Id : ((Math.Abs(departamento.Id - 1) % 5) + 1);
+                        var imagenClase = $"hl-property-img-{numeroImagen}";
+
+                        <article class="hl-property-card hl-available-card">
+
+                            <div class="hl-property-image @imagenClase">
+                                <span class="hl-status disponible">
+                                    <span class="material-symbols-outlined">verified</span>
+                                    Disponible
+                                </span>
+                            </div>
+
+                            <div class="hl-property-body">
+
+                                <div class="hl-property-top">
+                                    <div>
+                                        <h2>@departamento.Direccion</h2>
+
+                                        <p>
+                                            <span class="material-symbols-outlined">location_on</span>
+                                            @departamento.Colonia, @departamento.Ciudad
+                                        </p>
+                                    </div>
+
+                                    <strong class="hl-property-price">
+                                        @departamento.PrecioRenta.ToString("C", culturaMexico)
+                                    </strong>
+                                </div>
+
+                                <div class="hl-property-features">
+                                    <span>
+                                        <span class="material-symbols-outlined">bed</span>
+                                        @departamento.Habitaciones habitaciones
+                                    </span>
+
+                                    <span>
+                                        <span class="material-symbols-outlined">bathtub</span>
+                                        @departamento.Banios baños
+                                    </span>
+
+                                    <span>
+                                        <span class="material-symbols-outlined">payments</span>
+                                        Renta mensual
+                                    </span>
+                                </div>
+
+                                <div class="hl-available-note">
+                                    <span class="material-symbols-outlined">check_circle</span>
+                                    <div>
+                                        <strong>Lista para rentar</strong>
+                                        <small>Esta propiedad se encuentra disponible actualmente.</small>
+                                    </div>
+                                </div>
+
+                                <div class="hl-property-actions">
+                                    <a class="hl-card-button primary" asp-controller="Departamento" asp-action="Details" asp-route-id="@departamento.Id">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                        Detalles
+                                    </a>
+
+                                    <a class="hl-card-button" asp-controller="Departamento" asp-action="Edit" asp-route-id="@departamento.Id">
+                                        <span class="material-symbols-outlined">edit</span>
+                                        Editar
+                                    </a>
+
+                                    <a class="hl-card-button danger" asp-controller="Departamento" asp-action="Delete" asp-route-id="@departamento.Id">
+                                        <span class="material-symbols-outlined">delete</span>
+                                        Eliminar
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+        </div>
+    </section>
+
+</section>
